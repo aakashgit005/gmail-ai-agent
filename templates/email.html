@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ email[3] or "Email" }} - MailMind</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span>✉️</span>
+                <h2>MailMind</h2>
+            </div>
+
+            <nav>
+
+                <a href="/" class="nav-item">
+                    📥
+                    <span>Inbox</span>
+                </a>
+
+                <a href="/" class="nav-item">
+                    ⭐
+                    <span>Important</span>
+                </a>
+
+                <a href="/" class="nav-item">
+                    💼
+                    <span>Jobs</span>
+                </a>
+
+                <a href="/" class="nav-item">
+                    🎓
+                    <span>Internships</span>
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN -->
+
+        <main class="main-content">
+
+            <div class="email-detail">
+
+                <a href="/" class="back-button">
+                    ← Back to Inbox
+                </a>
+
+
+                <!-- EMAIL HEADER -->
+
+                <div class="detail-header">
+
+                    <h1>
+                        {{ email[3] or "No Subject" }}
+                    </h1>
+
+                    <div class="detail-sender">
+
+                        <div class="avatar">
+                            {{ email[2][0]|upper }}
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                {{ email[2] }}
+                            </strong>
+
+                            <small>
+                                {{ email[9] }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="badges">
+
+                        <span class="category">
+                            {{ email[5] }}
+                        </span>
+
+                        <span class="priority
+                            {% if email[6] == 'HIGH' %}
+                                high
+                            {% elif email[6] == 'MEDIUM' %}
+                                medium
+                            {% else %}
+                                low
+                            {% endif %}
+                        ">
+                            {{ email[6] }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ORIGINAL EMAIL -->
+
+                <section class="detail-section">
+
+                    <h2>📧 Original Email</h2>
+
+                    <div class="original-email">
+
+                        {{ email[4]|replace('\n', '<br>')|safe }}
+
+                    </div>
+
+                </section>
+
+
+                <!-- AI SUMMARY -->
+
+                <section class="detail-section">
+
+                    <h2>🤖 AI Summary</h2>
+
+                    <div class="ai-summary">
+
+                        <p>
+                            {{ email[7] }}
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ACTION -->
+
+                <section class="detail-section">
+
+                    <h2>✅ Action Required</h2>
+
+                    <div class="action">
+
+                        <p>
+                            {{ email[8] }}
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

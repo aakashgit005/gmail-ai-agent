@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gmail AI Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span>✉️</span>
+                <h2>MailMind</h2>
+            </div>
+
+            <nav>
+
+    <a href="/" class="nav-item">
+        📥
+        <span>Inbox</span>
+    </a>
+
+    <a href="/?category=IMPORTANT" class="nav-item">
+    ⭐
+    <span>Important</span>
+    </a>
+
+    <a href="/?category=JOB%20%2F%20INTERNSHIP" class="nav-item">
+        💼
+        <span>Jobs</span>
+    </a>
+
+    <a href="/?category=INTERNSHIP" class="nav-item">
+        🎓
+        <span>Internships</span>
+    </a>
+
+    <a href="/?category=PROMOTIONAL" class="nav-item">
+        📢
+        <span>Promotional</span>
+    </a>
+
+    <a href="/?category=PERSONAL" class="nav-item">
+        👤
+        <span>Personal</span>
+    </a>
+
+  </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="#" class="nav-item">
+                    ⚙️
+                    <span>Settings</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Inbox</h1>
+
+                    <p>
+                        Your AI-powered email assistant
+                    </p>
+
+                </div>
+
+
+                <div class="search-box">
+
+                    🔍
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search emails..."
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📧
+                    </div>
+
+                    <div>
+
+                        <p>Total Emails</p>
+
+                        <h2>{{ emails|length }}</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🚨
+                    </div>
+
+                    <div>
+
+                        <p>High Priority</p>
+
+                        <h2>
+                            {{ emails|selectattr('6', 'equalto', 'HIGH')|list|length }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        💼
+                    </div>
+
+                    <div>
+
+                        <p>Jobs / Internships</p>
+
+                        <h2>
+                            {{ emails|selectattr('5', 'in', ['JOB / INTERNSHIP'])|list|length }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ⭐
+                    </div>
+
+                    <div>
+
+                        <p>Important</p>
+
+                        <h2>
+                            {{ emails|selectattr('5', 'equalto', 'IMPORTANT')|list|length }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- EMAIL LIST -->
+
+            <section class="email-section">
+
+                <div class="section-header">
+
+                    <h2>Recent Emails</h2>
+
+                    <span>
+                        {{ emails|length }} emails
+                    </span>
+
+                </div>
+
+
+                <div id="emailList">
+
+                    {% if emails %}
+
+                        {% for email in emails %}
+
+                            <article
+                                class="email-card"
+                                onclick="window.location.href='/email/{{ email[1] }}'"
+                                style="cursor: pointer;"
+                                data-search="
+                                    {{ email[2] }}
+                                    {{ email[3] }}
+                                    {{ email[5] }}
+                                    {{ email[6] }}
+                                    {{ email[7] }}
+                                "
+                            >
+
+                                <div class="email-top">
+
+                                    <div class="sender">
+
+                                        <div class="avatar">
+                                            {{ email[2][0]|upper }}
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                {{ email[2] }}
+                                            </strong>
+
+                                            <small>
+                                                {{ email[9] }}
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="badges">
+
+                                        <span class="category">
+                                            {{ email[5] }}
+                                        </span>
+
+                                        <span class="priority
+                                            {% if email[6] == 'HIGH' %}
+                                                high
+                                            {% elif email[6] == 'MEDIUM' %}
+                                                medium
+                                            {% else %}
+                                                low
+                                            {% endif %}
+                                        ">
+                                            {{ email[6] }}
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <h3>
+                                    {{ email[3] or "No Subject" }}
+                                </h3>
+
+
+                                <div class="ai-summary">
+
+                                    <div class="ai-title">
+                                        🤖 AI Summary
+                                    </div>
+
+                                    <p>
+                                        {{ email[7] }}
+                                    </p>
+
+                                </div>
+
+
+                                <div class="action">
+
+                                    <strong>
+                                        ✅ Action Required
+                                    </strong>
+
+                                    <p>
+                                        {{ email[8] }}
+                                    </p>
+
+                                </div>
+
+                            </article>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="empty">
+
+                            <div>📭</div>
+
+                            <h3>No emails yet</h3>
+
+                            <p>
+                                Your AI-processed emails will appear here.
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+
+</html>
